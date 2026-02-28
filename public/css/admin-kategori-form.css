@@ -1,0 +1,161 @@
+.main {
+    background: white;
+    border-radius: 12px;
+    padding: 30px;
+    margin: 0;
+    margin-left: 240px;
+    transition: margin-left 0.3s ease;
+}
+
+.sidebar.hide ~ .main {
+    margin-left: 70px;
+    transition: margin-left 0.3s ease;
+}
+
+.sidebar.hide span {
+    display: none !important;
+    visibility: hidden !important;
+    width: 0 !important;
+    height: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: hidden !important;
+}
+
+.form-container {
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+    color: #333;
+}
+
+input[type="text"],
+input[type="email"],
+textarea,
+select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+input[type="text"]:focus,
+input[type="email"]:focus,
+textarea:focus,
+select:focus {
+    outline: none;
+    border-color: #a78bfa;
+    box-shadow: 0 0 0 3px rgba(167, 139, 250, 0.1);
+}
+
+textarea {
+    resize: vertical;
+    min-height: 100px;
+}
+
+.form-actions {
+    display: flex;
+    gap: 12px;
+    margin-top: 30px;
+}
+
+.btn {
+    padding: 12px 30px;
+    border: none;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+    font-size: 14px;
+    flex: 1;
+    text-align: center;
+    text-decoration: none;
+    display: inline-block;
+}
+
+.btn-submit {
+    background: linear-gradient(135deg, #a78bfa, #d8b4fe);
+    color: white;
+}
+
+.btn-submit:hover {
+    opacity: 0.9;
+    transform: translateY(-2px);
+}
+
+.btn-cancel {
+    background: #e0e0e0;
+    color: #333;
+}
+
+.btn-cancel:hover {
+    background: #d0d0d0;
+    transform: translateY(-2px);
+}
+
+.error {
+    color: #c0392b;
+    font-size: 12px;
+    margin-top: 5px;
+}
+
+.alert {
+    padding: 15px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    font-size: 14px;
+}
+
+.alert-error {
+    background: #ffe0e0;
+    color: #c0392b;
+    border-left: 4px solid #c0392b;
+}
+
+.error-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.error-list li {
+    margin: 5px 0;
+}
+
+.sub {
+    color: #666;
+    margin-bottom: 25px;
+    font-size: 14px;
+}
+
+.menu li a {
+    color: #999;
+    text-decoration: none;
+    display: block;
+    transition: 0.3s;
+}
+
+.menu li a:hover {
+    color: #818cf8;
+}
+
+.menu li.active a {
+    color: #818cf8;
+}
+
+.menu li.active,
+.menu li:hover {
+    background: rgba(255, 255, 255, 0.1);
+}

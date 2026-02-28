@@ -1,0 +1,500 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    background: linear-gradient(135deg, #f2f6ff, #ecebff);
+}
+
+/* NAVBAR */
+.navbar {
+    background: #fff;
+    padding: 16px 60px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.logo img {
+    width: 120px;
+}
+
+.logo span {
+    font-size: 24px;
+    font-weight: 700;
+    background: linear-gradient(135deg, #818cf8, #a0aef8);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.nav-menu {
+    display: flex;
+    list-style: none;
+    gap: 28px;
+}
+
+.nav-menu a {
+    text-decoration: none;
+    color: #777;
+    padding: 6px 14px;
+    border-radius: 12px;
+    transition: 0.3s;
+}
+
+.nav-menu li.active a,
+.nav-menu a:hover {
+    background: linear-gradient(135deg, #c7d2fe, #e0e7ff);
+    color: #6366f1;
+}
+
+/* HERO */
+.hero {
+    width: 90%;
+    margin: 40px auto;
+    padding: 60px;
+    border-radius: 24px;
+    background: linear-gradient(135deg, #c7d2fe, #e0e7ff);
+    color: #5a5f7f;
+}
+
+.hero-content {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 40px;
+}
+
+.hero-text {
+    max-width: 50%;
+}
+
+.hero-image img {
+    width: 320px;
+}
+
+.btn-primary {
+    margin-top: 16px;
+    background: #fff;
+    color: #5a67d8;
+    padding: 12px 26px;
+    border-radius: 14px;
+    border: none;
+    cursor: pointer;
+}
+
+/* REKOMENDASI */
+.rekomendasi {
+    width: 90%;
+    margin: 40px auto;
+}
+
+.book-list {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+}
+
+.book-card {
+    background: #fff;
+    padding: 12px;
+    border-radius: 14px;
+    text-align: center;
+    box-shadow: 0 8px 18px rgba(0,0,0,0.08);
+}
+
+.book-card img {
+    width: 70%;
+    height: 350px;
+    border-radius: 12px;
+}
+
+.btn-detail {
+    margin-top: 10px;
+    padding: 8px 18px;
+    border-radius: 18px;
+    border: none;
+    background: linear-gradient(135deg, #c7d2fe, #e0e7ff);
+    color: #6366f1;
+    cursor: pointer;
+}
+
+/* ================= KOLEKSI ================= */
+
+/* ===== HEADER KOLEKSI ===== */
+.koleksi-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 30px 60px; /* sebelumnya terlalu mepet */
+    max-width: 1200px;
+    margin: auto;
+}
+
+/* SEARCH */
+.search-box {
+    background: #fff;
+    padding: 12px 18px;
+    border-radius: 12px;
+    width: 360px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    box-shadow: 0 6px 14px rgba(0,0,0,0.1);
+}
+
+.search-box input {
+    border: none;
+    outline: none;
+    font-size: 14px;
+    width: 100%;
+}
+
+/* SELECT */
+.kategori-select {
+    min-width: 200px;
+    cursor: pointer;
+}
+
+
+/* ===== GRID BUKU ===== */
+.koleksi-grid {
+    padding: 0 50px 50px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+}
+
+/* CARD */
+.koleksi-card {
+    background: #fff;
+    padding: 18px;
+    border-radius: 16px;
+    display: flex;
+    gap: 14px;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+}
+
+.koleksi-card img {
+    width: 95px;
+    height: 140px;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+.koleksi-card h4 {
+    font-size: 15px;
+    margin-bottom: 4px;
+}
+
+.koleksi-card .koleksi-info {
+    display: flex;
+    flex-direction: column;
+}
+
+/* STATUS */
+.koleksi-card .status {
+    font-size: 12px;
+    font-weight: 600;
+    margin: 6px 0 8px; /* DI ATAS BUTTON */
+}
+
+
+.penulis {
+    font-size: 13px;
+    color: #666;
+}
+
+.genre {
+    font-size: 12px;
+    color: #999;
+    margin-bottom: 6px;
+}
+
+/* STATUS */
+.status {
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.status.tersedia { color: #22c55e; }
+.status.habis { color: #ef4444; }
+
+/* BUTTON */
+.btn-detail {
+    margin-top: 8px;
+    padding: 6px 12px;
+    font-size: 12px;
+    border-radius: 8px;
+    border: 1px solid #c7d2fe;
+    background: transparent;
+    color: #818cf8;
+    cursor: pointer;
+}
+
+/* ===== KATEGORI STYLE (KAYA SEARCH BOX) ===== */
+
+.kategori-box {
+    margin: 0 40px 25px;
+    background: #fff;
+    padding: 14px 18px;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    box-shadow: 0 6px 14px rgba(0,0,0,0.08);
+}
+
+.kategori-box i {
+    color: #818cf8;
+    font-size: 16px;
+}
+
+.kategori-list {
+    display: flex;
+    gap: 18px;
+    flex-wrap: wrap;
+}
+
+.kategori-item {
+    font-size: 14px;
+    font-weight: 500;
+    color: #666;
+    cursor: default;
+}
+
+/* yang aktif */
+.kategori-item.active {
+    color: #818cf8;
+    font-weight: 600;
+}
+
+/* ================= MOCKUP KOLEKSI FIX ================= */
+
+.koleksi-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 30px 60px;
+}
+
+.kategori-buttons {
+    display: flex;
+    gap: 14px;
+}
+
+.kat {
+    background: #fff;
+    border: none;
+    padding: 8px 18px;
+    border-radius: 10px;
+    font-weight: 500;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+    cursor: pointer;
+}
+
+.kat.active {
+    background: linear-gradient(135deg, #c7d2fe, #e0e7ff);
+    color: #6366f1;
+}
+
+.search-box.besar {
+    background: #fff;
+    padding: 12px 18px;
+    border-radius: 12px;
+    width: 320px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    box-shadow: 0 6px 14px rgba(0,0,0,0.1);
+}
+
+.search-box.besar input {
+    border: none;
+    outline: none;
+    width: 100%;
+}
+
+/* GRID */
+.koleksi-grid {
+    padding: 20px 60px 60px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 40px;
+}
+
+/* CARD */
+.koleksi-card {
+    background: #fff;
+    padding: 18px;
+    border-radius: 16px;
+    display: flex;
+    gap: 16px;
+    box-shadow: 0 8px 18px rgba(0,0,0,0.08);
+}
+
+.koleksi-card img {
+    width: 110px;
+    height: 160px;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+.info {
+    display: flex;
+    flex-direction: column;
+}
+
+.penulis {
+    font-size: 13px;
+    color: #666;
+}
+
+.genre {
+    font-size: 12px;
+    color: #999;
+}
+
+.status {
+    font-size: 12px;
+    font-weight: 600;
+    margin: 6px 0 8px;
+}
+
+.status.tersedia { color: #22c55e; }
+.status.habis { color: #ef4444; }
+
+.btn-detail {
+    align-self: flex-start;
+    padding: 6px 14px;
+    border-radius: 8px;
+    border: 1px solid #c7d2fe;
+    background: transparent;
+    color: #818cf8;
+    cursor: pointer;
+}
+
+.detail-container {
+    padding: 40px;
+    display: flex;
+    justify-content: center;
+}
+
+.detail-card {
+    display: flex;
+    gap: 40px;
+    background: #fff;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+    max-width: 900px;
+}
+
+.detail-cover {
+    width: 250px;
+    border-radius: 10px;
+}
+
+.detail-info h2 {
+    margin-bottom: 10px;
+}
+
+.deskripsi {
+    margin: 15px 0;
+    line-height: 1.6;
+}
+
+.btn-pinjam {
+    background: linear-gradient(135deg, #c7d2fe, #e0e7ff);
+    color: #6366f1;
+    padding: 10px 18px;
+    border-radius: 8px;
+    text-decoration: none;
+}
+
+.btn-detail {
+    display: inline-block;
+    background: linear-gradient(135deg, #c7d2fe, #e0e7ff);
+    color: #6366f1;
+    padding: 8px 14px;
+    border-radius: 6px;
+    text-decoration: none; /* INI YANG NGILANGIN GARIS */
+    font-size: 14px;
+    font-weight: 500;
+    transition: 0.3s;
+}
+
+.btn-detail:hover {
+    background: #4338ca;
+}
+
+/* ================= BERANDA FIX ================= */
+
+/* HERO BOX */
+.hero {
+    width: 92%;
+    margin: 30px auto 10px;
+    padding: 50px 60px;
+    border-radius: 28px;
+    background: linear-gradient(135deg, #6c63ff, #);
+    color: #fff;
+    box-shadow: 0 15px 40px rgba(108,99,255,0.25);
+}
+
+/* SUSUNAN DALAM HERO */
+.hero-content {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+/* TEKS KIRI */
+.hero-text h1 {
+    font-size: 36px;
+    font-weight: 700;
+    margin-bottom: 12px;
+}
+
+.hero-text p {
+    font-size: 16px;
+    opacity: 0.9;
+    margin-bottom: 25px;
+}
+
+/* 2 CARD KECIL (BUKU DIPINJAM + NOTIFIKASI) */
+.hero-buttons {
+    display: flex;
+    gap: 20px;
+}
+
+.stat-card {
+    background: #fff;
+    color: #333;
+    padding: 14px 22px;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 600;
+    box-shadow: 0 8px 18px rgba(0,0,0,0.12);
+}
+
+.stat-card i {
+    font-size: 18px;
+    color: #6c63ff;
+}
+
+/* GAMBAR KANAN */
+.hero-image img {
+    width: 360px;
+}
+

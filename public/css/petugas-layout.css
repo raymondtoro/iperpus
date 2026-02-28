@@ -1,0 +1,219 @@
+/* Sidebar */
+.sidebar {
+    width: 200px !important;
+    background: linear-gradient(180deg, #a78bfa, #d8b4fe) !important;
+    height: 100vh;
+    position: fixed;
+    left: 0;
+    top: 0;
+    display: flex;
+    flex-direction: column;
+    z-index: 100;
+    transition: width 0.3s ease;
+    overflow: hidden;
+    padding: 12px 10px !important;
+    box-sizing: border-box;
+    border-right: none !important;
+}
+
+.sidebar.hide {
+    width: 55px !important;
+    padding: 12px 5px !important;
+}
+
+.sidebar-header {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 10px;
+    padding: 0;
+    margin-bottom: 15px;
+}
+
+.menu-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255,255,255,0.25);
+    border: none;
+    color: white;
+    font-size: 16px;
+    padding: 6px 10px;
+    border-radius: 6px;
+    cursor: pointer;
+
+   margin-left: -5px;
+
+}
+
+
+.sidebar.hide .header-line {
+    display: none;
+}
+
+/* Logo */
+/* Sidebar Header */
+.sidebar-header {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 12px;
+    padding-bottom: 15px;
+    margin-bottom: 10px;
+    border-bottom: 1px solid transparent !important;
+}
+
+/* Logo */
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 16px !important;
+    font-weight: 600;
+    color: white;
+    margin: 0 !important;
+    padding: 0 !important;
+    border-bottom: none !important;
+}
+.logo img {
+    height: 20px !important;
+    width: auto;
+    object-fit: contain;
+}
+
+.logo span {
+    color: white; /* hilangkan gradient biar lebih clean */
+}
+
+.sidebar.hide .logo span {
+    display: none;
+}
+
+.sidebar.hide .logo {
+    justify-content: center;
+}
+
+/* Menu */
+.menu {
+    list-style: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    display: flex !important;
+    flex-direction: column;
+    gap: 10px !important; /* jarak antar menu lebih lega */
+    flex: 1;
+}
+
+.menu li {
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+.menu li a {
+    display: flex !important;
+    align-items: center !important;
+    gap: 10px !important; /* tambah dikit */
+    padding: 10px 12px !important; /* lebih lega */
+    color: white !important;
+    text-decoration: none !important;
+    border-radius: 6px !important;
+    transition: all 0.2s ease;
+    font-size: 14px !important; /* tadinya 12px */
+}
+
+.menu li a i {
+    width: 18px !important;
+    text-align: center !important;
+    font-size: 16px !important; /* sedikit lebih seimbang */
+    color: white !important;
+    flex-shrink: 0;
+}
+
+.menu li a:hover, .menu li a.active {
+    background: rgba(255, 255, 255, 0.2) !important;
+}
+
+.sidebar.hide .menu li a {
+    justify-content: center;
+    padding: 12px 0 !important;   /* tambah tinggi */
+    margin: 4px 0 !important;     /* kasih jarak antar menu */
+}
+
+/* Logout Form */
+.logout-form {
+    margin-top: auto;
+    padding-top: 8px;
+    border-top: 1px solid rgba(255,255,255,0.2);
+}
+
+.logout-form button {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 10px 12px;
+    background: rgba(255,255,255,0.1);
+    border: none;
+    color: white;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 13px; /* tadinya 12px */
+    font-family: 'Poppins', sans-serif;
+}
+
+.sidebar.hide .logout-form button {
+    padding: 8px 0;
+}
+
+/* Main Content */
+.main {
+    margin-left: 200px !important;
+    padding: 25px !important;
+    min-height: 100vh;
+    transition: margin-left 0.3s ease;
+}
+
+.sidebar.hide ~ .main {
+    margin-left: 55px !important;
+}
+
+/* User Icon */
+.user-icon {
+    position: absolute;   /* bukan fixed lagi */
+    top: 15px;
+    right: 30px;
+    z-index: 10;
+}
+
+.user-icon a {
+    color: black;
+    font-size: 28px;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+}
+/* Container */
+.container {
+    position: relative;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .sidebar {
+        width: 55px !important;
+    }
+    .sidebar .logo span,
+    .sidebar .menu li a span,
+    .sidebar .logout-form button span {
+        display: none;
+    }
+    .sidebar .menu li a,
+    .sidebar .logout-form button {
+        justify-content: center;
+        padding: 8px 0;
+    }
+    .main {
+        margin-left: 55px !important;
+    }
+}

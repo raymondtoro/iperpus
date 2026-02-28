@@ -1,0 +1,441 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #f0f4ff 0%, #ffffff 100%);
+    color: #333;
+}
+
+/* Navbar */
+.navbar {
+    background: white;
+    border-bottom: 1px solid #f0f0f0;
+    padding: 16px 60px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+}
+
+.navbar-logo {
+    display: flex;
+    align-items: center;
+    gap: 0px;
+    font-size: 16px;
+    font-weight: 700;
+    color: #a78bfa;
+}
+
+.navbar-logo i {
+    font-size: 28px;
+}
+
+.nav-menu {
+    display: flex;
+    list-style: none;
+    gap: 8px;
+}
+
+.nav-menu li {
+    margin: 0;
+}
+
+.nav-menu li a {
+    color: #666;
+    text-decoration: none;
+    font-size: 13px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 10px 18px;
+    border-radius: 8px;
+    transition: all 0.3s;
+    font-weight: 500;
+}
+
+.nav-menu li a:hover {
+    color: #333;
+    background: rgba(129, 140, 248, 0.08);
+}
+
+.nav-menu li a.active {
+    background: linear-gradient(135deg, #a78bfa, #d8b4fe);
+    color: white;
+}
+
+/* Container */
+.container {
+    max-width: 700px;
+    margin: 50px auto;
+    padding: 0 20px;
+}
+
+/* Alert Messages */
+.alert {
+    padding: 14px 16px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    font-size: 13px;
+}
+
+.alert-success {
+    background: #d1fae5;
+    color: #065f46;
+    border-left: 4px solid #10b981;
+}
+
+.alert-error {
+    background: #fee2e2;
+    color: #7f1d1d;
+    border-left: 4px solid #ef4444;
+}
+
+/* Profile Card */
+.profile-card {
+    background: white;
+    border-radius: 16px;
+    padding: 50px 40px;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+}
+
+.photo-section {
+    margin-bottom: 40px;
+    text-align: center;
+}
+
+/* PROFILE INFO (VIEW ONLY) */
+.profile-info {
+    margin-bottom: 30px;
+}
+
+.info-value {
+    padding: 12px 16px;
+    background: #f9f9f9;
+    border-radius: 8px;
+    border: 1px solid #e0e0e0;
+    font-size: 13px;
+    color: #333;
+}
+
+.profile-photo-circle {
+    width: 120px;
+    height: 120px;
+    background: linear-gradient(135deg, #c8c4f4 0%, #d4cafe 100%);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 15px;
+    font-size: 48px;
+    color: white;
+    transition: all 0.3s;
+    position: relative;
+    overflow: hidden;
+    background-size: cover;
+    background-position: center;
+}
+
+.profile-photo-circle.has-image {
+    background-color: transparent;
+    font-size: 0;
+}
+
+.profile-photo-circle img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.profile-photo-circle.editable {
+    cursor: pointer;
+}
+
+.profile-photo-circle.editable:hover {
+    transform: scale(1.05);
+    box-shadow: 0 8px 24px rgba(129, 140, 248, 0.2);
+}
+
+/* Profile Photo Circle Wrapper with Edit Icon */
+.profile-photo-circle-wrapper {
+    position: relative;
+    width: 120px;
+    height: 120px;
+    margin: 0 auto 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.profile-photo-edit-icon {
+    position: absolute;
+    bottom: -5px;
+    right: -5px;
+    width: 36px;
+    height: 36px;
+    background: linear-gradient(135deg, #a78bfa, #d8b4fe);
+    border: 3px solid white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    color: white;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-decoration: none;
+    box-shadow: 0 4px 12px rgba(167, 139, 250, 0.3);
+}
+
+.profile-photo-edit-icon:hover {
+    transform: scale(1.1);
+    box-shadow: 0 6px 16px rgba(167, 139, 250, 0.4);
+    background: linear-gradient(135deg, #957de8, #c89ff5);
+}
+
+.photo-label {
+    color: #818cf8;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-block;
+    transition: all 0.3s;
+}
+
+.photo-label:hover {
+    color: #818cf8;
+    text-decoration: underline;
+}
+
+.photo-label.hidden {
+    display: none;
+}
+
+#fotoInput {
+    display: none;
+}
+
+/* Form Fields */
+.form-group {
+    margin-bottom: 25px;
+    text-align: left;
+}
+
+.form-label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    color: #333;
+    margin-bottom: 8px;
+}
+
+.form-input {
+    width: 100%;
+    padding: 12px 16px;
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    font-size: 13px;
+    font-family: 'Poppins', sans-serif;
+    background: #f9f9f9;
+    transition: all 0.3s;
+}
+
+.form-input:focus {
+    outline: none;
+    border-color: #c7d2fe;
+    background: white;
+    box-shadow: 0 0 0 3px rgba(129, 140, 248, 0.1);
+}
+
+.form-input:disabled {
+    background: #f5f5f5;
+    cursor: not-allowed;
+}
+
+.form-input.error {
+    border-color: #ef4444;
+    background: #fff5f5;
+}
+
+.error-text {
+    color: #ef4444;
+    font-size: 12px;
+    margin-top: 4px;
+}
+
+/* BUTTON GROUP (VIEW MODE) */
+.button-group {
+    display: flex;
+    gap: 12px;
+    margin-top: 30px;
+    justify-content: flex-end;
+    align-items: center;
+}
+
+.button-group.hidden {
+    display: none !important;
+}
+
+/* LOGOUT SEJAJAR NORMAL */
+.logout-form-container {
+    display: inline;
+}
+
+.logout-form-container.hidden {
+    display: none !important;
+}
+
+/* BUTTON STYLE */
+.btn {
+    padding: 12px 28px;
+    border: none;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s;
+    font-family: 'Poppins', sans-serif;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, #a78bfa, #d8b4fe);
+    color: white;
+}
+
+.btn-primary:hover {
+    background: linear-gradient(135deg, #c084fc, #e9d5ff);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(137, 148, 245, 0.3);
+}
+
+.btn-secondary {
+    background: #e5e7eb;
+    color: #333;
+}
+
+.btn-secondary:hover {
+    background: #d1d5db;
+    transform: translateY(-2px);
+}
+
+.btn-logout {
+    background: #ef4444;
+    color: white;
+}
+
+.btn-logout:hover {
+    background: #dc2626;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(239, 68, 68, 0.3);
+}
+
+.btn-cancel {
+    background: #9ca3af;
+    color: white;
+}
+
+.btn-cancel:hover {
+    background: #6b7280;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(107, 114, 128, 0.3);
+}
+
+.edit-button-group {
+    display: none !important;
+}
+
+.edit-button-group.hidden {
+    display: none !important;
+}
+
+#logoutButtonDiv,
+#viewModeButtons {
+    display: flex;
+}
+
+@media (max-width: 768px) {
+    .profile-card {
+        padding: 30px 20px;
+    }
+
+    .button-group {
+        flex-direction: column;
+    }
+
+    .btn {
+        width: 100%;
+    }
+}
+
+/* MODAL STYLES */
+.modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.modal-content {
+    background: white;
+    border-radius: 16px;
+    padding: 40px;
+    text-align: center;
+    max-width: 400px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+    animation: slideIn 0.3s ease-out;
+}
+
+@keyframes slideIn {
+    from {
+        transform: translateY(-50px);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+.modal-icon {
+    font-size: 56px;
+    color: #ef4444;
+    margin-bottom: 20px;
+}
+
+.modal-title {
+    font-size: 24px;
+    font-weight: 700;
+    color: #333;
+    margin-bottom: 15px;
+}
+
+.modal-message {
+    font-size: 14px;
+    color: #666;
+    margin-bottom: 30px;
+}
+
+.modal-buttons {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+}
+
+/* Bikin logout ikut satu baris dengan edit */
+#logoutButtonDiv {
+    margin-top: -58px;
+    justify-content: flex-end;
+}

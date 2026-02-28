@@ -1,0 +1,87 @@
+/* ================= BODY ================= */
+body {
+    background: linear-gradient(135deg, #cce4ff, #e5ccff);
+    font-family: "Segoe UI", sans-serif;
+    color: #333;
+    padding: 20px 50px;
+}
+
+/* ================= NAVBAR ================= */
+.navbar {
+    background: linear-gradient(135deg, #ffffff, #eae6ff);
+    padding: 18px 60px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-radius: 0 0 20px 20px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+}
+
+/* ================= TABLE BUKU DIPINJAM ================= */
+.borrowed-section {
+    background: linear-gradient(135deg, #f0f8ff, #e5ccff);
+    padding: 40px;
+    border-radius: 18px;
+    margin-top: 30px;
+}
+
+.borrowed-section h2 {
+    font-size: 28px;
+    font-weight: 600;
+    color: #333;
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.borrowed-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #fff;
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+}
+
+.borrowed-table th, .borrowed-table td {
+    padding: 12px 16px;
+    text-align: center;
+}
+
+.borrowed-table th {
+    background: linear-gradient(135deg, #c7d2fe, #e0e7ff);
+    color: #6366f1;
+    font-weight: 600;
+}
+
+.borrowed-table tr:nth-child(even) {
+    background: #f5f5f5;
+}
+
+/* Status Dipinjam / Terlambat */
+.status-dipinjam {
+    color: #fff;
+    padding: 4px 10px;
+    border-radius: 12px;
+    font-weight: 600;
+    display: inline-block;
+}
+
+.dipinjam { background: #818cf8; }
+.terlambat { background: #ff4d4f; }
+
+/* Tombol kembalikan */
+.btn-return {
+    background: linear-gradient(135deg, #c7d2fe, #e0e7ff);
+    color: #6366f1;
+    border: none;
+    padding: 8px 18px;
+    border-radius: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.btn-return:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(0,0,0,0.2);
+}

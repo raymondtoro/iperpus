@@ -1,0 +1,450 @@
+/* User Buku Dipinjam (Riwayat) */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #f0f4ff 0%, #ffffff 100%);
+    color: #333;
+}
+
+/* Navbar */
+.navbar {
+    background: linear-gradient(135deg, #f0f4ff 0%, #ffffff 100%);
+    border-bottom: 1px solid #f0f0f0;
+    padding: 16px 60px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+}
+
+.navbar-logo {
+    display: flex;
+    align-items: center;
+    gap: 0px;
+    font-size: 16px;
+    font-weight: 700;
+    color: #a78bfa;
+}
+
+.navbar-logo i {
+    font-size: 28px;
+}
+
+.nav-menu {
+    display: flex;
+    list-style: none;
+    gap: 8px;
+}
+
+.nav-menu li {
+    margin: 0;
+}
+
+.nav-menu li a {
+    color: #666;
+    text-decoration: none;
+    font-size: 13px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 10px 18px;
+    border-radius: 8px;
+    transition: all 0.3s;
+    font-weight: 500;
+}
+
+.nav-menu li a:hover {
+    color: #333;
+    background: rgba(129, 140, 248, 0.08);
+}
+
+.nav-menu li a.active {
+    background: linear-gradient(135deg, #a78bfa, #d8b4fe);
+    color: white;
+}
+
+/* Container */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 40px 20px;
+}
+
+/* Page Title */
+.page-title {
+    font-size: 26px;
+    font-weight: 700;
+    margin-bottom: 30px;
+    color: #a78bfa;
+}
+
+/* Filter Section - Horizontal Layout */
+.filter-section {
+    background: white;
+    padding: 20px;
+    border-radius: 12px;
+    margin-bottom: 30px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.filter-buttons {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    align-items: center;
+}
+
+.filter-btn {
+    padding: 8px 16px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    background: white;
+    color: #666;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s;
+    white-space: nowrap;
+    font-family: 'Poppins', sans-serif;
+}
+
+.filter-btn:hover {
+    background: #f0f4ff;
+    color: #818cf8;
+    border-color: #c7d2fe;
+}
+
+.filter-btn.active {
+    background: linear-gradient(135deg, #e0e7ff, #f3f4ff);
+    color: #818cf8;
+    border-color: #c7d2fe;
+}
+
+.search-box {
+    position: relative;
+    width: 100%;
+    max-width: 280px;
+    display: flex;
+    gap: 10px;
+}
+
+.search-box input {
+    flex: 1;
+    padding: 12px 16px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    font-size: 14px;
+    font-family: 'Poppins', sans-serif;
+    transition: all 0.3s;
+}
+
+.search-box input:focus {
+    outline: none;
+    border-color: #c7d2fe;
+    box-shadow: 0 0 0 3px rgba(196, 181, 253, 0.2);
+}
+
+.search-box input::placeholder {
+    color: #999;
+}
+
+.search-box button {
+    padding: 12px 20px;
+    background: linear-gradient(135deg, #c7d2fe, #e0e7ff);
+    color: #6366f1;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: all 0.3s;
+    font-family: 'Poppins', sans-serif;
+    font-weight: 600;
+}
+
+.search-box button:hover {
+    background: linear-gradient(135deg, #dbeafe, #f0f4ff);
+    transform: translateY(-2px);
+}
+
+
+/* Table */
+.table-container {
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+thead {
+    background: linear-gradient(180deg, #667eea, #5568d3);
+    border-bottom: 2px solid #5568d3;
+}
+
+th {
+    text-align: left;
+    padding: 16px;
+    font-size: 12px;
+    font-weight: 600;
+    color: white;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+td {
+    padding: 16px;
+    border-bottom: 1px solid #f0f0f0;
+    font-size: 13px;
+    color: #333;
+}
+
+tbody tr:hover {
+    background: #fafafa;
+}
+
+tbody tr:last-child td {
+    border-bottom: none;
+}
+
+/* Status Badges */
+.status-badge {
+    display: inline-block;
+    padding: 5px 12px;
+    border-radius: 6px;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.status-dipinjam {
+    background: #dcfce7;
+    color: #16a34a;
+}
+
+.status-dikembalikan {
+    background: #dcfce7;
+    color: #16a34a;
+}
+
+.status-menunggu {
+    background: #fed7aa;
+    color: #d97706;
+}
+
+.status-ditolak {
+    background: #fee2e2;
+    color: #dc2626;
+}
+
+.status-terlambat {
+    background: #fee2e2;
+    color: #dc2626;
+}
+
+.status-danger {
+    background: #fee2e2;
+    color: #dc2626;
+}
+
+/* Action Buttons */
+.action-btn {
+    display: inline-block;
+    padding: 6px 14px;
+    border-radius: 6px;
+    font-size: 11px;
+    font-weight: 600;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    transition: all 0.3s;
+    font-family: 'Poppins', sans-serif;
+}
+
+.action-return {
+    background: #dcfce7;
+    color: #16a34a;
+}
+
+.action-return:hover {
+    background: #bbf7d0;
+    transform: translateY(-2px);
+}
+
+.action-rating {
+    background: #e0e7ff;
+    color: #818cf8;
+}
+
+.action-rating:hover {
+    background: #c7d2fe;
+    transform: translateY(-2px);
+}
+
+.action-cancel {
+    background: #fee2e2;
+    color: #dc2626;
+}
+
+.action-cancel:hover {
+    background: #fecaca;
+    transform: translateY(-2px);
+}
+
+.action-detail {
+    background: #e0e7ff;
+    color: #818cf8;
+}
+
+.action-detail:hover {
+    background: #c7d2fe;
+    transform: translateY(-2px);
+}
+
+/* Button Styles for Riwayat */
+.btn-small {
+    display: inline-block;
+    padding: 6px 14px;
+    border-radius: 6px;
+    font-size: 11px;
+    font-weight: 600;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    transition: all 0.3s;
+    font-family: 'Poppins', sans-serif;
+}
+
+.btn-batalkan {
+    background: #fee2e2;
+    color: #dc2626;
+}
+
+.btn-batalkan:hover {
+    background: #fecaca;
+    transform: translateY(-2px);
+}
+
+.btn-kembalikan {
+    background: #a78bfa;
+    color: white;
+}
+
+.btn-kembalikan:hover {
+    background: #9370db;
+    transform: translateY(-2px);
+}
+
+.btn-lihat {
+    background: #e0e7ff;
+    color: #818cf8;
+}
+
+.btn-lihat:hover {
+    background: #c7d2fe;
+    transform: translateY(-2px);
+}
+
+/* Empty State */
+.empty-state {
+    text-align: center;
+    padding: 60px 20px;
+    color: #999;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+}
+
+.empty-state i {
+    font-size: 48px;
+    margin-bottom: 20px;
+    display: block;
+    opacity: 0.5;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .filter-section {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    
+    .filter-buttons {
+        width: 100%;
+        justify-content: flex-start;
+    }
+    
+    .search-box {
+        width: 100%;
+        max-width: 100%;
+    }
+
+    .table-container {
+        overflow-x: auto;
+    }
+
+    table {
+        min-width: 600px;
+    }
+
+    th, td {
+        padding: 12px;
+        font-size: 12px;
+    }
+}
+
+@media (max-width: 480px) {
+    .container {
+        padding: 20px 15px;
+    }
+    
+    .page-title {
+        font-size: 20px;
+        margin-bottom: 20px;
+    }
+    
+    .filter-section {
+        flex-direction: column;
+        padding: 15px;
+    }
+    
+    .filter-buttons {
+        width: 100%;
+        flex-wrap: wrap;
+    }
+    
+    .filter-btn {
+        flex: 1;
+        min-width: 120px;
+        font-size: 11px;
+        padding: 6px 12px;
+    }
+    
+    .search-box {
+        width: 100%;
+        max-width: 100%;
+    }
+
+    table {
+        min-width: 100%;
+        font-size: 11px;
+    }
+
+    th, td {
+        padding: 10px 8px;
+    }
+}
